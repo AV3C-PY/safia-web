@@ -22,4 +22,4 @@ En GitHub: Settings > Pages > Deploy from a branch > `main` / `(root)`.
 ## Privacidad
 - Todo lo publicado (letras y notas) lo puede leer cualquiera, también en el repositorio si es público.
 - Los borradores se guardan en `drafts.json`, que no se sube. Solo existen en tu ordenador: haz copias con "Export backup".
-- Ocultar o borrar una canción ya subida no la elimina del historial de git.
+- Ocultar o borrar una canción ya subida no la elimina del historial de git..
