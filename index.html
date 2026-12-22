@@ -66,6 +66,8 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.16;z-
 @media(max-width:650px){.hero{grid-template-columns:1fr;text-align:center;padding:34px 22px 40px;margin-top:18px}.hero .desc{margin-inline:auto}.record{order:-1;justify-self:center;width:230px;font-size:13px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition:none!important}}
 
+button.record{border:0;padding:0;animation-play-state:paused}button.record.playing{animation-play-state:running}
+.record{position:relative}.record img{position:absolute;inset:20%;width:60%;height:60%;object-fit:cover;border-radius:50%;border:4px solid #ff8ad2}.bgmusic{position:fixed;right:16px;bottom:16px;z-index:4;border:0;border-radius:30px;padding:12px 18px;background:#fff5e8;color:#a9123f;font-weight:700;box-shadow:0 4px 14px #0008}
 </style>
 </head>
 <body>
@@ -81,8 +83,9 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.16;z-
   <p class="desc">Songs, unfinished thoughts, and things that are sometimes easier to write than to say.</p>
   <a class="button" href="#songs" style="display:inline-block;text-decoration:none">Open the collection</a>
  </div>
- <div class="record" aria-hidden="true">Side A
-for Safia</div>
+ <button class="record" id="record" type="button" aria-label="Play or pause the song" aria-pressed="false"><img src="foto.jpg" alt="" onerror="this.remove()"></button>
+ <button id="bg" class="bgmusic" type="button">♫ Listen in the background</button>
+ <audio id="music" src="cancion.mp3" loop preload="none"></audio>
 </section>
 <section class="wrap section" id="songs">
  <div class="sectionhead"><div><div class="kicker">The collection</div><h2>Words I couldn't always say.</h2></div><div class="count" id="count">00 entries</div></div>
@@ -167,6 +170,13 @@ document.getElementById('importFile').addEventListener('change',async e=>{const 
 clearForm();render();load();
 let back;const mo=new MutationObserver(()=>{const o=document.querySelector('.overlay.open');document.body.style.overflow=o?'hidden':'';if(o){back=back||document.activeElement;o.querySelector('button').focus()}else if(back){back.focus();back=null}});
 document.querySelectorAll('.overlay').forEach(o=>mo.observe(o,{attributes:true,attributeFilter:['class']}));
+</script>
+<script>
+const record=document.getElementById('record'),music=document.getElementById('music');
+record.onclick=()=>{if(music.paused)music.play().catch(()=>showToast('Could not play the song.'));else music.pause()};
+function recordState(){const on=!music.paused;record.classList.toggle('playing',on);record.setAttribute('aria-pressed',on);bg.textContent=on?'❚❚ Pause music':'♫ Listen in the background'}
+const bg=document.getElementById('bg');bg.onclick=record.onclick;
+music.onplay=music.onpause=recordState;
 </script>
 </body>
 </html>
